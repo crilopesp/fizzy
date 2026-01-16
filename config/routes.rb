@@ -51,6 +51,7 @@ Rails.application.routes.draw do
   resources :columns, only: [] do
     resource :left_position, module: :columns
     resource :right_position, module: :columns
+    resource :auto_close, module: :columns, only: [ :create, :destroy ]
   end
 
   namespace :columns do

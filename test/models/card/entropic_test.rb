@@ -82,4 +82,33 @@ class Card::EntropicTest < ActiveSupport::TestCase
 
     assert_equal(cards(:logo, :radio).to_set, Card.postponing_soon.to_set)
   end
+
+  test "cards in columns with auto close disabled are not due to be postponed" do
+    card = cards(:logo)
+    column = card.column
+
+    card.update!(last_active_at: entropies(:writebook_board).auto_postpone_period.seconds.ago - 2.days)
+    assert_includes Card.due_to_be_postponed, card
+
+    column.update!(auto_close_disabled: true)
+    assert_not_includes Card.due_to_be_postponed, card
+  end
+
+  test "cards in columns with auto close disabled are not postponing soon" do
+    card = cards(:logo)
+    column = card.column
+
+    card.update!(last_active_at: entropies(:writebook_board).auto_postpone_period.seconds.ago + 2.days)
+    assert_includes Card.postponing_soon, card
+
+    column.update!(auto_close_disabled: true)
+    assert_not_includes Card.postponing_soon, card
+  end
+
+  test "cards without a column are still subject to auto postpone" do
+    card = cards(:logo)
+    card.update!(column: nil, last_active_at: entropies(:writebook_board).auto_postpone_period.seconds.ago - 2.days)
+
+    assert_includes Card.due_to_be_postponed, card
+  end
 end

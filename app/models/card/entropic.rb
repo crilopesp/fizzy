@@ -5,8 +5,10 @@ module Card::Entropic
     scope :due_to_be_postponed, -> do
       active
         .joins(board: :account)
+        .left_outer_joins(:column)
         .left_outer_joins(board: :entropy)
         .joins("LEFT OUTER JOIN entropies AS account_entropies ON account_entropies.account_id = accounts.id AND account_entropies.container_type = 'Account' AND account_entropies.container_id = accounts.id")
+        .where("columns.auto_close_disabled = FALSE OR columns.id IS NULL")
         .where("last_active_at <= #{connection.date_subtract('?', 'COALESCE(entropies.auto_postpone_period, account_entropies.auto_postpone_period)')}", Time.now)
     end
 
@@ -14,8 +16,10 @@ module Card::Entropic
       now = Time.now
       active
         .joins(board: :account)
+        .left_outer_joins(:column)
         .left_outer_joins(board: :entropy)
         .joins("LEFT OUTER JOIN entropies AS account_entropies ON account_entropies.account_id = accounts.id AND account_entropies.container_type = 'Account' AND account_entropies.container_id = accounts.id")
+        .where("columns.auto_close_disabled = FALSE OR columns.id IS NULL")
         .where("last_active_at > #{connection.date_subtract('?', 'COALESCE(entropies.auto_postpone_period, account_entropies.auto_postpone_period)')}", now)
         .where("last_active_at <= #{connection.date_subtract('?', 'COALESCE(entropies.auto_postpone_period, account_entropies.auto_postpone_period) * 0.75')}", now)
     end

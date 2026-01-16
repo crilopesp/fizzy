@@ -377,6 +377,18 @@
     }
   }
 
+  .cards__menu > .icon {
+    opacity: 0;
+
+    .cards:hover & {
+      opacity: 1;
+    }
+
+    .cards.is-collapsed & {
+      display: none;
+    }
+  }
+
   .cards__menu {
     z-index: var(--z-popup);
   }

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2025_12_24_092315) do
+ActiveRecord::Schema[8.2].define(version: 2026_01_16_132852) do
   create_table "accesses", id: :uuid, force: :cascade do |t|
     t.datetime "accessed_at"
     t.uuid "account_id", null: false
@@ -236,6 +236,7 @@ ActiveRecord::Schema[8.2].define(version: 2025_12_24_092315) do
 
   create_table "columns", id: :uuid, force: :cascade do |t|
     t.uuid "account_id", null: false
+    t.boolean "auto_close_disabled", default: false, null: false
     t.uuid "board_id", null: false
     t.string "color", limit: 255, null: false
     t.datetime "created_at", null: false

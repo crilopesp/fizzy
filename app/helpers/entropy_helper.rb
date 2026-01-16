@@ -4,6 +4,8 @@ module EntropyHelper
   end
 
   def entropy_bubble_options_for(card)
+    return if card.column&.auto_close_disabled?
+
     {
       daysBeforeReminder: card.entropy.days_before_reminder,
       closesAt: card.entropy.auto_clean_at.iso8601,
@@ -12,6 +14,8 @@ module EntropyHelper
   end
 
   def stalled_bubble_options_for(card)
+    return if card.column&.auto_close_disabled?
+
     if card.last_activity_spike_at
       {
         stalledAfterDays: card.entropy.days_before_reminder,
