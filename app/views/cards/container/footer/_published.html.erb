@@ -10,6 +10,21 @@
       <%= icon_tag "unpinned" %> <span class="for-screen-reader">Pin this card</span>
     <% end %>
   <% end %>
+  <div data-controller="dialog" data-dialog-modal-value="true" data-action="keydown.esc->dialog#close:stop">
+    <button type="button" class="btn" data-action="dialog#open" data-controller="tooltip" data-tooltip-content-value="Duplicate card">
+      <%= icon_tag "duplicate" %> <span class="for-screen-reader">Duplicate card</span>
+    </button>
+    <dialog class="dialog panel fill-white shadow gap flex-column" style="max-width: 40ch" data-dialog-target="dialog">
+      <h3 class="txt-large txt-bold">Duplicate this card?</h3>
+      <p class="txt-medium margin-block-half">This will create a copy of the card with its content and attachments.</p>
+      <div class="flex gap-half justify-center margin-block-start">
+        <button type="button" class="btn" data-action="dialog#close">Cancel</button>
+        <%= button_to card_duplication_path(card), class: "btn btn--reversed" do %>
+          <span>Duplicate card</span>
+        <% end %>
+      </div>
+    </dialog>
+  </div>
 </div>
 
 <%= render "cards/container/closure", card: card %>

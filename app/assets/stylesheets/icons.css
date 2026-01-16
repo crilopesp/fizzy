@@ -50,6 +50,7 @@
   .icon--comment { --svg: url("comment.svg "); }
   .icon--copy-paste { --svg: url("copy-paste.svg "); }
   .icon--crown { --svg: url("crown.svg "); }
+  .icon--duplicate { --svg: url("duplicate.svg"); }
   .icon--email { --svg: url("email.svg "); }
   .icon--everyone { --svg: url("everyone.svg "); }
   .icon--expand { --svg: url("expand.svg "); }

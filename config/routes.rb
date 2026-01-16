@@ -81,6 +81,7 @@ Rails.application.routes.draw do
       resource :not_now
       resource :pin
       resource :publish
+      resource :duplication, only: :create
       resource :reading
       resource :triage
       resource :watch
